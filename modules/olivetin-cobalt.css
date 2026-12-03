@@ -1,0 +1,240 @@
+/* Cobalt2 for OliveTin, matching wezterm's "My Cobalt 2". Loaded into @layer theme, which wins over
+   the stock styles (@layer components) in light and dark mode alike. */
+:root {
+	--bg: #193549;
+	--panel: #15232d;
+	--deep: #122738;
+	--raised: #1f4662;
+	--line: #234e6d;
+	--text: #e1efff;
+	--muted: #8fa5b8;
+	--yellow: #ffc600;
+	--orange: #ff9d00;
+	--cyan: #9effff;
+	--pink: #ff628c;
+
+	--text-color: var(--text);
+	--border-color: var(--line);
+	--hover-background-color: var(--raised);
+	--hover-text-color: var(--yellow);
+	--header-hover-background-color: var(--raised);
+	--header-hover-text-color: var(--yellow);
+	--standout-bg-color: var(--deep);
+	--disabled-background-color: var(--deep);
+	--disabled-text-color: var(--muted);
+	color-scheme: dark;
+}
+
+body {
+	color: var(--text);
+	background-color: var(--bg);
+}
+
+header,
+header ul[role=menubar] a,
+header ul[role=menubar] a:visited,
+header div > ul > li > a,
+aside {
+	color: var(--yellow);
+	background-color: var(--deep);
+}
+
+header {
+	border-bottom: 1px solid var(--line);
+	box-shadow: none;
+}
+
+/* The OliveTin logo is built into the page, with no option to turn it off. */
+header .logo {
+	display: none;
+}
+
+/* Title on the left, menu button pushed to the right edge (stock: a 14em block in the middle). */
+#sidebar-button {
+	flex: 1 1 100%;
+	width: auto;
+	padding-left: 1em;
+	border-right: none;
+}
+
+/* Only the menu button toggles the sidebar and lights up, not the whole title block around it.
+   Its stock hover sits outside the layers, so the background needs !important. */
+#sidebar-button,
+#sidebar-button:hover {
+	pointer-events: none;
+	color: var(--yellow);
+	background-color: transparent;
+}
+
+#sidebar-button button {
+	pointer-events: auto;
+	margin-right: .5em;
+	border-radius: .4em;
+}
+
+#sidebar-button button:hover {
+	color: var(--yellow);
+	background-color: var(--raised) !important;
+}
+
+aside {
+	box-shadow: none;
+	border-right: 1px solid var(--line);
+}
+
+aside a,
+aside a:visited,
+a,
+a:visited,
+footer a,
+footer a:visited {
+	color: var(--cyan);
+}
+
+section,
+section .section-header,
+dialog {
+	color: var(--text);
+	background-color: var(--panel);
+	box-shadow: none;
+}
+
+section {
+	border: 1px solid var(--line);
+}
+
+/* Room below and beside the buttons to match the space above them. The stock padding: 0 and
+   the button grid sit outside the layers, hence !important here and below. */
+section.transparent {
+	padding: 0 1em 1.5em !important;
+}
+
+/* Stock columns are a fixed 180px, so a ~360px phone falls back to one column. */
+@media (width <= 600px) {
+	section.transparent fieldset {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
+
+footer span {
+	color: var(--muted);
+	background-color: var(--panel);
+}
+
+button,
+.button {
+	color: var(--text);
+	background-color: var(--deep);
+	border: 1px solid var(--line);
+}
+
+button:hover,
+.button:hover {
+	color: var(--yellow);
+	background-color: var(--raised);
+	border-color: var(--yellow);
+}
+
+.action-button button {
+	background: var(--raised);
+	border-color: var(--line);
+	box-shadow: none;
+}
+
+.action-button button:hover:not(:disabled) {
+	color: var(--yellow);
+	background: var(--raised);
+	border-color: var(--yellow);
+	box-shadow: none;
+}
+
+/* Monochrome icons pick up the accent instead of each emoji's own colours. */
+.action-button button .icon,
+.action-icon-glyph {
+	color: var(--yellow);
+}
+
+/* Icon left of the title on one line: compact rows that still clear a 44px tap target. */
+.action-button button {
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	gap: .6em;
+	min-height: 3.3em;
+	padding: .5em .9em;
+}
+
+.action-button button .icon {
+	font-size: 1.5em;
+	flex-grow: 0;
+	line-height: 1;
+}
+
+.action-button button .title {
+	text-align: left;
+	padding: 0;
+}
+
+/* The icon's SVG as a mask over the text colour, so it follows the theme. */
+.mdi {
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	vertical-align: middle;
+	background-color: currentColor;
+	mask: var(--icon) center / contain no-repeat;
+}
+
+button[type=submit],
+button.good,
+.button.good {
+	color: var(--bg);
+	background-color: var(--yellow);
+}
+
+button[type=submit]:hover,
+button.good:hover,
+.button.good:hover {
+	color: var(--bg);
+	background-color: var(--orange);
+}
+
+button[type=reset],
+button.bad,
+.button.bad {
+	color: var(--bg);
+	background-color: var(--pink);
+}
+
+button[type=cancel],
+button.warning,
+.button.warning {
+	color: var(--bg);
+	background-color: var(--orange);
+}
+
+input[type=text],
+input[type=email],
+input[type=password],
+input[type=url],
+input[type=number],
+select,
+textarea {
+	color: var(--text);
+	background-color: var(--deep);
+	border-color: var(--line);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid var(--yellow);
+}
+
+pre,
+.annotation,
+.tag,
+.inline-notification {
+	color: var(--text);
+	background-color: var(--deep);
+}

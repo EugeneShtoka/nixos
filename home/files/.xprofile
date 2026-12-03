@@ -1,0 +1,10 @@
+# Sourced by LightDM's session wrapper before i3 starts.
+
+# Same environment as a login shell: home-manager's session vars and the private values.
+. "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" 2>/dev/null \
+  || . "/etc/profiles/per-user/$USER/etc/profile.d/hm-session-vars.sh"
+[ -f "$HOME/.config/private/env.sh" ] && . "$HOME/.config/private/env.sh"
+
+xsetroot -cursor_name left_ptr
+
+"$SCRIPTS_PATH/monitor-setup.sh"
