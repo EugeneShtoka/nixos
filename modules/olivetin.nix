@@ -54,7 +54,7 @@ let
   # JSON is YAML. Arguments reach the command as env vars ($PASSWORD, $MESSAGE), never interpolated;
   # OliveTin refuses free-text arguments with `shell`, hence `exec` of a fixed bash script for those.
   configYaml = pkgs.writeText "config.yaml" (builtins.toJSON {
-    pageTitle = "elitedesk";
+    pageTitle = "Elitedesk";
     themeName = "cobalt";
     showFooter = false;
     # The corner glyph only says "opens a popup", which every button here does.

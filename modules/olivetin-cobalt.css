@@ -49,7 +49,7 @@ header .logo {
 	display: none;
 }
 
-/* Title on the left, menu button pushed to the right edge (stock: a 14em block in the middle). */
+/* Header block spans the bar (stock: a 14em block in the middle). */
 #sidebar-button {
 	flex: 1 1 100%;
 	width: auto;
@@ -66,7 +66,9 @@ header .logo {
 	background-color: transparent;
 }
 
+/* Menu button first, left of the title (stock: after it). */
 #sidebar-button button {
+	order: -1;
 	pointer-events: auto;
 	margin-right: .5em;
 	border-radius: .4em;
