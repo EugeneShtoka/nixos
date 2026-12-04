@@ -73,6 +73,8 @@ let
         shell = "~/.scripts/aws-sso-login.sh";
         # The device code expires after 10 minutes.
         timeout = 600;
+        # A click while a login waits (its code lost with a closed tab) replaces it; the script kills the old one.
+        maxConcurrent = 2;
       }
       {
         title = "Rebuild";
