@@ -55,11 +55,11 @@
     "hirdman": {
       "flake": false,
       "locked": {
-        "lastModified": 1796378493,
-        "narHash": "sha256-mvIdMxg24zx1Dp/57GPUoyKLKLaRihkVh4XWK9uYSp4=",
+        "lastModified": 1796668836,
+        "narHash": "sha256-29251mNJe9Itwq5QsJtFxiIHWfKzijGyDGK7RxediYE=",
         "owner": "EugeneShtoka",
         "repo": "hirdman",
-        "rev": "c892a69bd70134d938b3b15f28522b4eca5017f0",
+        "rev": "3784b4e1cd036d0c7c4ee7e497619d7a8bea1b52",
         "type": "github"
       },
       "original": {
@@ -94,11 +94,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795798639,
-        "narHash": "sha256-RV71ma2VwBkwR6PBr5SCbG4hAK36+qHA52BBxBegmyk=",
+        "lastModified": 1796669542,
+        "narHash": "sha256-5H8iHLIpdY+imPsATNO0Pes8S7d2MGIrEy8dSO11aZg=",
         "owner": "EugeneShtoka",
         "repo": "kith",
-        "rev": "8b047a10d01ff42171d5c4ef909346dfe44e18fc",
+        "rev": "c29d5f306b5aa4073ae8d9cf96c1215cb9ceafd1",
         "type": "github"
       },
       "original": {
