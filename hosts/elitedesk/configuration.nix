@@ -96,6 +96,32 @@
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.lightdm.enableGnomeKeyring = true;
 
+  # Every hardware reset relocks the login keyring, and kithd waits until someone unlocks it.
+  # This unlocks it at boot with the password sealed to this box's TPM, created once with:
+  #   sudo install -d -m 0700 /etc/credstore.encrypted
+  #   systemd-ask-password -n | sudo systemd-creds encrypt --with-key=tpm2 --name=keyring-pw - /etc/credstore.encrypted/keyring-pw
+  systemd.services.keyring-unlock = {
+    description = "Unlock eugene's login keyring";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "user@1000.service" ];
+    unitConfig = {
+      ConditionPathExists = "/etc/credstore.encrypted/keyring-pw";
+      # Retries up to ~20 min: the daemon only appears once kithd asks for secrets, and after a
+      # burst of resets the TPM's dictionary-attack lockout can refuse the unseal for ~10 min.
+      StartLimitIntervalSec = 1200;
+      StartLimitBurst = 20;
+    };
+    serviceConfig = {
+      Type = "oneshot";
+      User = "eugene";
+      Environment = "XDG_RUNTIME_DIR=/run/user/1000";
+      LoadCredentialEncrypted = "keyring-pw";
+      ExecStart = "${pkgs.bash}/bin/bash -c '${pkgs.python3}/bin/python3 ${../../home/scripts/keyring-unlock.py} < \"$CREDENTIALS_DIRECTORY/keyring-pw\"'";
+      Restart = "on-failure";
+      RestartSec = 60;
+    };
+  };
+
   # User services whose units come from the packages.
   systemd.packages = [ pkgs.mpd pkgs.syncthing ];
   systemd.user.services.mpd.wantedBy = [ "default.target" ];
