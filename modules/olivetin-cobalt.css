@@ -78,6 +78,17 @@ header .quick-nav a:hover {
 	background-color: var(--raised);
 }
 
+/* The AWS login link custom.js puts above the output. */
+.device-link {
+	display: block;
+	margin-bottom: .5em;
+	padding: .6em .8em;
+	border-radius: .4em;
+	font-weight: bold;
+	color: var(--deep);
+	background-color: var(--yellow);
+}
+
 /* Only the menu button toggles the sidebar and lights up, not the whole title block around it.
    Its stock hover sits outside the layers, so the background needs !important. */
 #sidebar-button,
