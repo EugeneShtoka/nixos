@@ -14,11 +14,15 @@ in
     enable = true;
     daemon.enable = true;
   };
+  # Like hirdman's below: only for eugene, or the lightdm greeter's user manager crash-loops them without a config.
+  systemd.user.services.kithd.unitConfig.ConditionUser = "eugene";
+  systemd.user.services.kith-notify.unitConfig.ConditionUser = "eugene";
 
   # Clipboard sync with the laptop; reads ~/.config/clip-sync/config.toml.
   environment.systemPackages = [ clip-sync ];
   systemd.user.services.clip-sync = {
     description = "Clipboard sync daemon";
+    unitConfig.ConditionUser = "eugene";
     after = [ "network.target" ];
     wantedBy = [ "default.target" ];
     serviceConfig = {
