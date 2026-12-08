@@ -49,12 +49,33 @@ header .logo {
 	display: none;
 }
 
-/* Header block spans the bar (stock: a 14em block in the middle). */
+/* Title after the Actions and Logs icons, menu button pushed to the right edge (stock: a 14em
+   block in the middle). */
 #sidebar-button {
 	flex: 1 1 100%;
 	width: auto;
-	padding-left: 1em;
+	padding-left: .5em;
 	border-right: none;
+}
+
+/* The Actions and Logs icons custom.js adds left of the title. */
+header .quick-nav {
+	display: flex;
+	align-items: center;
+	gap: .25em;
+	padding-left: .5em;
+}
+
+header .quick-nav a {
+	display: flex;
+	padding: .4em;
+	font-size: 1.3em;
+	border-radius: .4em;
+	color: var(--yellow);
+}
+
+header .quick-nav a:hover {
+	background-color: var(--raised);
 }
 
 /* Only the menu button toggles the sidebar and lights up, not the whole title block around it.
@@ -66,9 +87,7 @@ header .logo {
 	background-color: transparent;
 }
 
-/* Menu button first, left of the title (stock: after it). */
 #sidebar-button button {
-	order: -1;
 	pointer-events: auto;
 	margin-right: .5em;
 	border-radius: .4em;
