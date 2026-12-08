@@ -18,6 +18,9 @@ let
   # After a good rebuild only, so a broken update is never committed; a no-op lock change commits nothing.
   push = "{ git -C ${repo} diff --quiet flake.lock || git -C ${repo} commit -m 'flake.lock: update all inputs' flake.lock; }"
     + " && git -C ${repo} push";
+  # Tells hirdman a login or unlock went through, so its tasks halted on it resume (their "event" triggers);
+  # a board that is down doesn't fail the button.
+  event = name: "{ curl -s -o /dev/null -X POST http://localhost:8787/api/events/${name} || true; }";
   # switch-to-configuration leaves user units running the old build. OliveTin restarts itself from a
   # transient timer a few seconds later, so the running action can finish and report first.
   restart = "systemctl --user restart kithd kith-notify hirdman"
@@ -64,13 +67,13 @@ let
       {
         title = "Unlock keyring";
         icon = mdi "key-variant";
-        exec = [ "bash" "-c" "printenv PASSWORD | ~/.scripts/keyring-unlock.py" ];
+        exec = [ "bash" "-c" "printenv PASSWORD | ~/.scripts/keyring-unlock.py && ${event "keyring-unlocked"}" ];
         arguments = [{ name = "password"; type = "password"; }];
       }
       {
         title = "AWS login";
         icon = mdi "aws";
-        shell = "~/.scripts/aws-sso-login.sh";
+        shell = "~/.scripts/aws-sso-login.sh && ${event "aws-login"}";
         # The device code expires after 10 minutes.
         timeout = 600;
         # A click while a login waits (its code lost with a closed tab) replaces it; the script kills the old one.
