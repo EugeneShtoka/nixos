@@ -8,7 +8,7 @@ buildGo126Module {
   version = "0-unstable-${src.shortRev}";
   inherit src;
 
-  vendorHash = "sha256-gsvCPrz3SBYZ/BYQ4MoaoDB/Xc837EtLuUR1dRrQJOU=";
+  vendorHash = "sha256-3E3Ru/XlLLnhRZH1yjYvyOoWhZDWwOab+6pGsf2pfmU=";
 
   # The worktree-cleanup tests run git.
   nativeCheckInputs = [ git ];
