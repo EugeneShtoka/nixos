@@ -55,11 +55,11 @@
     "hirdman": {
       "flake": false,
       "locked": {
-        "lastModified": 1796714102,
-        "narHash": "sha256-M84Vbyg5+SD2aRdhF4ZyIU6wIL8Xo8XaPDagXXbIo/c=",
+        "lastModified": 1796714726,
+        "narHash": "sha256-0SrLG77u380qdG2YGUrVLa5gbzm49zJiCHNDxewIftY=",
         "owner": "EugeneShtoka",
         "repo": "hirdman",
-        "rev": "e2903cb47b532115b89c9a0e65a09d8f05778666",
+        "rev": "c66e705eca8c5db78c0e311dc18109b920f7ebe5",
         "type": "github"
       },
       "original": {
