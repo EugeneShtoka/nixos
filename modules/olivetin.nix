@@ -136,10 +136,7 @@ let
         title = "Prune generations";
         icon = mdi "delete-sweep-outline";
         exec = [ "bash" "-c" ''sudo nixos-prune "$KEEP"'' ];
-        arguments = [
-          { name = "keep"; title = "Generations to keep"; type = "int"; default = "3"; }
-          { type = "confirmation"; title = "Delete all but the newest generations?"; }
-        ];
+        arguments = [{ name = "keep"; title = "Generations to keep"; type = "int"; default = "3"; }];
         timeout = 3600;
       }
       {
