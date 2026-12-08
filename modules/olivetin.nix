@@ -159,6 +159,7 @@ let
     "config.yaml" = configYaml;
     "custom-webui/themes/cobalt/theme.css" = ./olivetin-cobalt.css;
     "custom-webui/custom.js" = ./olivetin-custom.js;
+    "custom-webui/favicon.svg" = ./olivetin-favicon.svg;
     "custom-webui/mdi" = "${mdiSvg}/svg";
   };
 in
