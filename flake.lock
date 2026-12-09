@@ -55,11 +55,11 @@
     "hirdman": {
       "flake": false,
       "locked": {
-        "lastModified": 1796714726,
-        "narHash": "sha256-0SrLG77u380qdG2YGUrVLa5gbzm49zJiCHNDxewIftY=",
+        "lastModified": 1796726073,
+        "narHash": "sha256-LzRsGN4dWsdeClgn1eJU26glRsy5yYgOcAUQQT7TQZA=",
         "owner": "EugeneShtoka",
         "repo": "hirdman",
-        "rev": "c66e705eca8c5db78c0e311dc18109b920f7ebe5",
+        "rev": "fca74192ebd71e0ac4cec878eb0de2dab0000e17",
         "type": "github"
       },
       "original": {
@@ -94,11 +94,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796669542,
-        "narHash": "sha256-5H8iHLIpdY+imPsATNO0Pes8S7d2MGIrEy8dSO11aZg=",
+        "lastModified": 1796832265,
+        "narHash": "sha256-+73IUUeIxgjlsttjdLVCpqtmPVlbb8NTBaiexE+6zJM=",
         "owner": "EugeneShtoka",
         "repo": "kith",
-        "rev": "c29d5f306b5aa4073ae8d9cf96c1215cb9ceafd1",
+        "rev": "3033b9d5ce8b2eb033ca40c0f83878827b213da6",
         "type": "github"
       },
       "original": {
@@ -142,11 +142,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
         "type": "github"
       },
       "original": {
