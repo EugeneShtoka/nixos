@@ -38,8 +38,9 @@ new MutationObserver(() => {
 	const write = term.write.bind(term);
 	term.write = (text, done) => {
 		output += text;
+		// aws-sso-login.sh prints "Code: <code>", then the autofill URL (no fixed shape: AWS changed it once).
 		// Up to the line end only, so a chunk ending mid-URL waits for the rest.
-		const [, url, code] = output.match(/(https:\/\/\S*user_code=(\S+))\s/) ?? [];
+		const [, code, url] = output.match(/Code: (\S+)\s+(https:\/\/\S+)\s/) ?? [];
 		const el = term.terminal.element;
 		if (url && !el.parentElement.querySelector('.device-link')) {
 			const a = Object.assign(document.createElement('a'), { className: 'device-link', href: url, target: '_blank', rel: 'noopener', textContent: `Approve AWS login · ${code}` });
