@@ -14,7 +14,8 @@ let
   rollback = "sudo nixos-rebuild switch --rollback";
   gc = "sudo nix-collect-garbage --delete-older-than 14d";
   # Rebuilds build the checkout, so merges on GitHub need pulling first; autostash keeps local edits.
-  pull = "git -C ${repo} pull --rebase --autostash";
+  # An autostash that conflicts still exits 0 and leaves markers in the checkout, so stop on unmerged files.
+  pull = "git -C ${repo} pull --rebase --autostash && test -z \"$(git -C ${repo} ls-files -u)\"";
   # After a good rebuild only, so a broken update is never committed; a no-op lock change commits nothing.
   push = "{ git -C ${repo} diff --quiet flake.lock || git -C ${repo} commit -m 'flake.lock: update all inputs' flake.lock; }"
     + " && git -C ${repo} push";
