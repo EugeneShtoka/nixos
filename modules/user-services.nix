@@ -17,6 +17,19 @@ in
   # Like hirdman's below: only for eugene, or the lightdm greeter's user manager crash-loops them without a config.
   systemd.user.services.kithd.unitConfig.ConditionUser = "eugene";
   systemd.user.services.kith-notify.unitConfig.ConditionUser = "eugene";
+  # kithd listens for the laptop on its tailnet address ([remote] listen). At boot the user manager can
+  # start it before tailscaled has that address, and a user unit cannot order after a system one, so
+  # wait for tailscale0 to have one; after 60s start anyway (kithd also retries an address that
+  # would not bind).
+  systemd.user.services.kithd.serviceConfig.ExecStartPre = [
+    "${pkgs.writeShellScript "kithd-wait-for-tailnet" ''
+      for _ in {1..60}; do
+        [[ $(${pkgs.iproute2}/bin/ip -4 -o addr show dev tailscale0 2>/dev/null) == *inet* ]] && exit 0
+        ${pkgs.coreutils}/bin/sleep 1
+      done
+      echo "tailscale0 has no IPv4 address after 60s; starting kithd anyway" >&2
+    ''}"
+  ];
 
   # Clipboard sync with the laptop; reads ~/.config/clip-sync/config.toml.
   environment.systemPackages = [ clip-sync ];
