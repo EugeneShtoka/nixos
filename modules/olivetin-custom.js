@@ -19,3 +19,9 @@ new MutationObserver(() => {
 	}
 	header.prepend(nav);
 }).observe(document.body, { childList: true, subtree: true });
+
+// Our own favicon instead of the OliveTin logo built into the page; the apple-touch-icons are that
+// logo too, so they go and home-screen shortcuts fall back to the favicon.
+document.querySelectorAll('link[rel~="apple-touch-icon"]').forEach(l => l.remove());
+const icon = document.querySelector('link[rel~="icon"]');
+if (icon) Object.assign(icon, { type: 'image/svg+xml', href: '/custom-webui/favicon.svg' });
