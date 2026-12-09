@@ -78,15 +78,54 @@ header .quick-nav a:hover {
 	background-color: var(--raised);
 }
 
-/* The AWS login link custom.js puts above the output. */
-.device-link {
+/* The AWS login dialog custom.js opens over the output. */
+.device-login {
+	min-width: 18em;
+	padding: 1.5em;
+	border: 1px solid var(--line);
+	border-radius: .6em;
+	text-align: center;
+	color: var(--text);
+	background-color: var(--panel);
+}
+
+.device-login::backdrop {
+	background-color: rgb(0 0 0 / .6);
+}
+
+.device-login h2 {
+	margin: 0 0 .5em;
+	font-size: 1.1em;
+}
+
+.device-login .code {
+	margin: 0 0 1em;
+	font-family: monospace;
+	font-size: 1.6em;
+	letter-spacing: .1em;
+	color: var(--cyan);
+}
+
+.device-login a {
 	display: block;
-	margin-bottom: .5em;
 	padding: .6em .8em;
 	border-radius: .4em;
 	font-weight: bold;
 	color: var(--deep);
 	background-color: var(--yellow);
+}
+
+.device-login .state {
+	margin: 1em 0;
+	color: var(--muted);
+}
+
+.device-login[data-done="ok"] .state {
+	color: var(--cyan);
+}
+
+.device-login[data-done="error"] .state {
+	color: var(--pink);
 }
 
 /* Only the menu button toggles the sidebar and lights up, not the whole title block around it.
