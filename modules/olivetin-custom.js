@@ -28,17 +28,25 @@ if (icon) Object.assign(icon, { type: 'image/svg+xml', href: '/custom-webui/favi
 
 // AWS login: its device link as a short real link above the output, focused so Enter opens it (xterm's
 // own links only take a mouse). It also opens by itself while the click that started it still counts.
-let awsOutput = '', awsOutputId;
-window.addEventListener('EventOutputChunk', ({ payload: p }) => {
+// window.terminal is OliveTin's wrapper around xterm (.terminal); every byte shown, live chunks and the
+// output loaded when the popup opens alike, goes through its write(), so the hook sits there.
+new MutationObserver(() => {
 	const term = window.terminal;
-	if (!term?.element || p.executionTrackingId !== term.executionTrackingId) return;
-	if (awsOutputId !== p.executionTrackingId) [awsOutputId, awsOutput] = [p.executionTrackingId, ''];
-	awsOutput += p.output;
-	// Up to the line end only, so a chunk ending mid-URL waits for the rest.
-	const [, url, code] = awsOutput.match(/(https:\/\/\S*user_code=(\S+))\s/) ?? [];
-	if (!url || term.element.parentElement.querySelector('.device-link')) return;
-	const a = Object.assign(document.createElement('a'), { className: 'device-link', href: url, target: '_blank', rel: 'noopener', textContent: `Approve AWS login · ${code}` });
-	term.element.before(a);
-	a.focus();
-	if (navigator.userActivation?.isActive) window.open(url, '_blank', 'noopener');
-});
+	if (!term?.terminal?.element || term.deviceLinkHook) return;
+	term.deviceLinkHook = true;
+	let output = '';
+	const write = term.write.bind(term);
+	term.write = (text, done) => {
+		output += text;
+		// Up to the line end only, so a chunk ending mid-URL waits for the rest.
+		const [, url, code] = output.match(/(https:\/\/\S*user_code=(\S+))\s/) ?? [];
+		const el = term.terminal.element;
+		if (url && !el.parentElement.querySelector('.device-link')) {
+			const a = Object.assign(document.createElement('a'), { className: 'device-link', href: url, target: '_blank', rel: 'noopener', textContent: `Approve AWS login · ${code}` });
+			el.before(a);
+			a.focus();
+			if (navigator.userActivation?.isActive) window.open(url, '_blank', 'noopener');
+		}
+		return write(text, done);
+	};
+}).observe(document.body, { childList: true, subtree: true });
