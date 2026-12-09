@@ -62,6 +62,8 @@ let
     showFooter = false;
     # The corner glyph only says "opens a popup", which every button here does.
     showNavigateOnStartIcons = false;
+    # custom-webui/custom.js: the Actions and Logs icons in the header.
+    enableCustomJs = true;
     defaultPopupOnStart = "execution-dialog-stdout-only";
     actions = [
       {
@@ -151,10 +153,12 @@ let
     ];
   });
 
-  # OliveTin reads config.yaml and custom-webui/themes/<themeName>/theme.css from its config dir.
+  # OliveTin reads config.yaml, custom-webui/themes/<themeName>/theme.css and custom-webui/custom.js
+  # from its config dir.
   config = pkgs.linkFarm "olivetin-config" {
     "config.yaml" = configYaml;
     "custom-webui/themes/cobalt/theme.css" = ./olivetin-cobalt.css;
+    "custom-webui/custom.js" = ./olivetin-custom.js;
     "custom-webui/mdi" = "${mdiSvg}/svg";
   };
 in
