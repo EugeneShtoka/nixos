@@ -27,6 +27,7 @@ in
 
     # Cloud / k8s
     awscli2 ssm-session-manager-plugin eksctl kubectl kubie k9s redli docker-compose
+    wireguard-tools # TipMaster VPN; EKS is private-only since 2026-12-08
 
     # Desktop (i3)
     i3blocks i3lock i3status dmenu rofi dunst libnotify feh maim
