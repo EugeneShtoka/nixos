@@ -20,9 +20,9 @@ in
   # kithd listens for the laptop on its tailnet address ([remote] listen). At boot the user manager can
   # start it before tailscaled has that address, and a user unit cannot order after a system one, so
   # wait for tailscale0 to have one; after 60s start anyway (kithd also retries an address that
-  # would not bind).
+  # would not bind). "+" runs it outside the sandbox: RestrictAddressFamilies blocks the netlink `ip` needs.
   systemd.user.services.kithd.serviceConfig.ExecStartPre = [
-    "${pkgs.writeShellScript "kithd-wait-for-tailnet" ''
+    "+${pkgs.writeShellScript "kithd-wait-for-tailnet" ''
       for _ in {1..60}; do
         [[ $(${pkgs.iproute2}/bin/ip -4 -o addr show dev tailscale0 2>/dev/null) == *inet* ]] && exit 0
         ${pkgs.coreutils}/bin/sleep 1
