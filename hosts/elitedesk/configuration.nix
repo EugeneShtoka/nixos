@@ -106,8 +106,8 @@
     after = [ "user@1000.service" ];
     unitConfig = {
       ConditionPathExists = "/etc/credstore.encrypted/keyring-pw";
-      # Retries up to ~20 min: the daemon only appears once kithd asks for secrets, and after a
-      # burst of resets the TPM's dictionary-attack lockout can refuse the unseal for ~10 min.
+      # Retries up to ~20 min: after a burst of resets the TPM's dictionary-attack lockout can
+      # refuse the unseal for ~10 min.
       StartLimitIntervalSec = 1200;
       StartLimitBurst = 20;
     };
@@ -116,7 +116,7 @@
       User = "eugene";
       Environment = "XDG_RUNTIME_DIR=/run/user/1000";
       LoadCredentialEncrypted = "keyring-pw";
-      ExecStart = "${pkgs.bash}/bin/bash -c '${pkgs.python3}/bin/python3 ${../../home/scripts/keyring-unlock.py} < \"$CREDENTIALS_DIRECTORY/keyring-pw\"'";
+      ExecStart = "${pkgs.bash}/bin/bash -c '${pkgs.python3.withPackages (ps: [ ps.jeepney ])}/bin/python3 ${../../home/scripts/keyring-unlock.py} < \"$CREDENTIALS_DIRECTORY/keyring-pw\"'";
       Restart = "on-failure";
       RestartSec = 60;
     };

@@ -20,7 +20,7 @@ in
     # Dev
     git gh gitleaks lazygit lazydocker meld
     go_1_26 rustup clang cmake gcc gnumake pkg-config
-    nodejs pnpm yarn python3 python3Packages.secretstorage python3Packages.cryptography
+    nodejs pnpm yarn (python3.withPackages (ps: [ ps.jeepney ])) python3Packages.secretstorage python3Packages.cryptography
     shfmt hugo terraform sops
     llama-cpp gemini-cli
     claude-code # the flake's unstable override: lexical args win over `with pkgs`
