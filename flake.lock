@@ -94,11 +94,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798055345,
-        "narHash": "sha256-IawqWtzPQ7Vm1+RZTFcnVPKQtKOLX3w47rbf0QxaE8g=",
+        "lastModified": 1798058145,
+        "narHash": "sha256-OlUW7hiyoxi46PTulBHFW0LvTntIzQD5Fnf+tLrGFfc=",
         "owner": "EugeneShtoka",
         "repo": "kith",
-        "rev": "60b80b5eeb28da101aa7753fc745e6e4d27f5273",
+        "rev": "231b44b25fb364b635cc3242a0721ab3e26754f1",
         "type": "github"
       },
       "original": {
