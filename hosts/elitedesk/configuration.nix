@@ -9,6 +9,8 @@
   # EliteDesk 800 G4 hangs on deep C-states / i915 power saving; this is what
   # kept the old homelab install stable (instead of booting with acpi=off).
   boot.kernelParams = [ "intel_idle.max_cstate=2" "i915.enable_rc6=0" "i915.enable_guc=0" ];
+  # Suspected faulty core: 4 of the 6 kernel faults of 18-30 Dec 2026 were on CPU 4. Keep it offline.
+  systemd.tmpfiles.rules = [ "w /sys/devices/system/cpu/cpu4/online - - - - 0" ];
   systemd.settings.Manager = {
     RuntimeWatchdogSec = "2min";
     RebootWatchdogSec = "30s";
