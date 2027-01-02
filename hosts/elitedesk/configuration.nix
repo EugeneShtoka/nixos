@@ -124,6 +124,13 @@
     };
   };
 
+  # Drops system generations older than two weeks, and what only they used.
+  nix.gc = {
+    automatic = true;
+    dates = "03:30";
+    options = "--delete-older-than 14d";
+  };
+
   # User services whose units come from the packages.
   systemd.packages = [ pkgs.mpd pkgs.syncthing ];
   systemd.user.services.mpd.wantedBy = [ "default.target" ];

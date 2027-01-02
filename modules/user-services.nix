@@ -68,6 +68,25 @@ in
     };
   };
 
+  # Nightly disk cleanup. Its last step is a `claude -p`, so it gets hirdman's environment.
+  systemd.user.services.disk-cleanup = {
+    description = "Free disk space";
+    unitConfig.ConditionUser = "eugene";
+    path = [ "/run/current-system/sw" "/etc/profiles/per-user/eugene" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = ../home/scripts/disk-cleanup.sh;
+      Nice = 19;
+    };
+  };
+  systemd.user.timers.disk-cleanup = {
+    wantedBy = [ "timers.target" ];
+    timerConfig = {
+      OnCalendar = "04:00";
+      Persistent = true; # at the next boot if it was off then
+    };
+  };
+
   # ZMK Studio over USB HID. Shipped as its own 50- rules file: `extraRules` lands in
   # 99-local, after 73-seat-late, where TAG+="uaccess" no longer takes effect.
   services.udev.packages = [
